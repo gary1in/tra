@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!-- 版本 v2.1 · 2026-12-08 · 珠海两天切换海蓝主题，滚动时背景渐变为蓝色 -->
+<!-- 版本 v2.0 · 2026-12-08 · 长隆剧场细化、珠海早茶改益健、取消回深后深圳行程 -->
+<!-- 版本 v1.11 · 2026-12-08 · 按摩头疗不指定门店，改为万象天地附近现场找店 -->
+<!-- 版本 v1.10 · 2026-12-08 · 补长隆当天早餐、路餐与外食规则 -->
+<!-- 版本 v1.9 · 2026-12-08 · 增加酸辣餐厅云海肴与茶点（蔡澜/陶陶居）选择提示 -->
+<!-- 版本 v1.8 · 2026-12-08 · 新增 12.12 回深后市民中心灯光秀备选与预约提醒 -->
+<!-- 版本 v1.7 · 2026-12-08 · 珠海住宿改到大剧院/日月贝附近，补晕船晕车准备 -->
+<!-- 版本 v1.6 · 2026-12-08 · 去程改为蛇口坐船到横琴，补行李寄存与出园去酒店方案 -->
 <!-- 版本 v1.5 · 2026-12-08 · 长隆改为看完 20:00 烟花再出园，晚餐顺延到 21:15 -->
 <!-- 版本 v1.4 · 2026-12-08 · 新增深圳/一线城市热门连锁餐厅备选 -->
 <!-- 版本 v1.3 · 2026-12-08 · 头疗按摩合并到 12.10 一次完成，12.9 晚餐后回家休息 -->
@@ -19,6 +27,7 @@
         /* ===== 主题：深圳都市青绿 + 珠海海风 ===== */
         :root {
             --bg: #edf4f1;
+            --bg-zhuhai: #e4eef8;
             --ink: #263a36;
             --card: #ffffffec;
             --card-line: #d9e8e2;
@@ -52,10 +61,45 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-            background: var(--bg); color: var(--ink);
+            background-color: var(--bg); color: var(--ink);
             padding: 24px 16px 44px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+            transition: background-color 1.4s ease;
         }
-        .container { max-width: 480px; margin: 0 auto; }
+        /* 珠海海风蓝：滚动到珠海两天时淡入，离开后淡出 */
+        body::after {
+            content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(circle at 14% 8%, rgba(255,255,255,0.75), transparent 34%),
+                radial-gradient(circle at 88% 22%, rgba(82,157,209,0.30), transparent 46%),
+                linear-gradient(170deg, rgba(224,241,253,0.62), rgba(201,228,247,0.78));
+            opacity: 0; transition: opacity 1.4s ease;
+        }
+        body.zhuhai-mode { background-color: var(--bg-zhuhai); }
+        body.zhuhai-mode::after { opacity: 1; }
+        .container { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* 珠海两天的卡片用海蓝强调色，深圳段保持青绿 */
+        #day-4, #day-5 {
+            --card-line: #d3e4ef;
+            --title: #174b60;
+            --accent: #2f7f9e;
+            --btn-a: #4a9fc0;
+            --btn-b: #2d7697;
+            --time-bg: #e1eef7;
+            --time-line: #c2dcea;
+            --time-ink: #0f4e68;
+            --tag-bg: #e3f0f7;
+            --tag-ink: #3e6c80;
+            --alt-bg: #e1edf4;
+            --alt-ink: #466e7d;
+            --rec-bg: #eef6fa;
+            --rec-line: #d5e8f2;
+            --rec-ink: #2b6d86;
+            --hl: #2b7d9a;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body, body::after { transition: none; }
+        }
 
         /* ===== 顶部标题 ===== */
         .page-header {
@@ -106,7 +150,9 @@
             position: sticky; top: 10px; z-index: 90; padding: 8px;
             background: color-mix(in srgb, var(--bg) 88%, transparent);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 44px;
+            transition: background-color 1.4s ease;
         }
+        body.zhuhai-mode .day-tabs { background: rgba(228,238,248,0.90); }
         .card { scroll-margin-top: 86px; }
         .day-tabs a {
             text-decoration: none; font-size: 12.5px; font-weight: 500; padding: 6px 12px;
@@ -253,7 +299,7 @@
         <h1>🏙️ 深珠双城<span>妈妈之旅</span></h1>
         <div class="sub">2026.12.08 周二 — 12.13 周日 · 6 天 5 晚 · 松弛版</div>
         <div class="hotel-info">
-            🏠 深圳家中 · 瑞祥居（中山公园站）→ <strong>🏨 珠海桔子水晶（建议 · 12.11 一晚 · 侨光路37号）</strong>
+            🏠 深圳家中 · 瑞祥居（中山公园站）→ <strong>🏨 珠海大剧院/日月贝附近（建议丽怡或潮漫 · 12.11 一晚）</strong>
         </div>
     </div>
 
@@ -329,7 +375,7 @@
     <!-- 硬提醒 -->
     <div class="reminder-box coral" style="margin:0 0 18px;font-size:12px;">
         <strong>⚠️ 三个硬提醒</strong>：<br>
-        ① <strong>撞上珠海航展</strong>（12.7–12.13），12.12 是客流峰值——往返高铁票、珠海酒店现在就订，车站至少提前 45–60 分钟到；<br>
+        ① <strong>撞上珠海航展</strong>（12.7–12.13），12.12 是客流峰值——<strong>12.11 蛇口→横琴船票、12.12 回程高铁票、珠海酒店现在就订</strong>，码头/车站至少提前 45–60 分钟到；<br>
         ② <strong>12.10 深圳暴雨</strong>，户外全改室内；12.11 长隆以室内展馆+剧场为主，暴雨时部分户外演出可能暂停；<br>
         ③ <strong>12.13 妈妈 07:00 早班机</strong>，04:55 必须上车，提前一晚约送机车 + 网上值机。
     </div>
@@ -506,7 +552,7 @@
                     打车去海岸城
                     <span class="tag">🚕 晚餐</span>
                 </div>
-                <div class="place-desc">海上世界→海岸城约 15–20 分钟；17:00 前到，先到 4 楼取号，再去逛一逛。吃完直接回家休息，今天不排按摩，留给明天一次做头疗。</div>
+                <div class="place-desc">海上世界→海岸城约 15–20 分钟；17:00 前到，先到 4 楼取号，再去逛一逛。吃完直接回家休息，今天不排按摩，留给明天一次做按摩头疗。</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=海岸城购物中心&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
@@ -520,7 +566,7 @@
                     润园四季椰子鸡 · 南山海岸城店
                     <span class="tag">🥥 清甜不辣</span>
                 </div>
-                <div class="place-desc">海岸城购物中心 4 楼 401，深圳本地椰子鸡老牌连锁；汤清甜、鸡肉嫩，适合妈妈口味。人均 100–130 元，饭点排队 30 分钟起，建议 17:15 先取号。<br><span class="highlight">点单技巧：</span>先喝一碗原汤，再下竹笙和马蹄；鸡煮 3–5 分钟就吃，别煮老。</div>
+                <div class="place-desc">海岸城购物中心 4 楼 401，深圳本地椰子鸡老牌连锁；汤清甜、鸡肉嫩，适合妈妈口味。人均 100–130 元，饭点排队 30 分钟起，建议 17:15 先取号。<br><span class="highlight">点单技巧：</span>先喝一碗原汤，再下竹笙和马蹄；鸡煮 3–5 分钟就吃，别煮老。<br><span class="highlight">妈妈爱酸辣：</span>同商场 5F 还有 <strong>云海肴云南菜</strong>（酸汤鱼、黑三剁、傣味鬼鸡，人均约 100–130 元），可以和润园二选一；吃完就在海岸城，离后海站也近。</div>
                 <div class="recommend"><strong>必点：</strong>原味椰子鸡 · 珍珠马蹄 · 竹笙 · 腊味煲仔饭 · 椰子冻</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=润园四季椰子鸡火锅南山海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
@@ -535,7 +581,7 @@
                     回家休息 · 早点睡
                     <span class="tag">🛏️ 今晚不排按摩</span>
                 </div>
-                <div class="place-desc">吃完椰子鸡直接回家，后海→中山公园站约 10–15 分钟。今天不排按摩，让妈妈早点休息、养好精神；明天下午在万象天地一次做“头疗 + 肩颈按摩”。</div>
+                <div class="place-desc">吃完椰子鸡直接回家，后海→中山公园站约 10–15 分钟。今天不排按摩，让妈妈早点休息、养好精神；明天下午在万象天地附近一次做“头疗 + 肩颈按摩”。</div>
             </div>
         </div>
 
@@ -576,7 +622,7 @@
     <div class="card" id="day-3">
         <div class="day-header">
             <span class="day-emoji">🧖‍♀️</span>
-            <span class="day-label">暴雨慢生活 · 养发头疗 · 早睡</span>
+            <span class="day-label">暴雨慢生活 · 按摩头疗 · 早睡</span>
             <span class="day-date">12月10日 · 周四</span>
         </div>
 
@@ -606,16 +652,13 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">14:15<br><span class="note">头疗1.5h</span></div>
+            <div class="timeline-time">14:15<br><span class="note">按摩头疗1.5h</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    周周沐丝 · 洗头头疗 · 按摩 SPA
-                    <span class="tag must">💆‍♀️ 头疗+肩颈一次搞定</span>
+                    万象天地附近 · 按摩头疗
+                    <span class="tag must">💆 现场找店</span>
                 </div>
-                <div class="place-desc">大冲一路 18 号华润置地大厦 E 座 23D1（万象天地 B1 地下通道直达 E 座）；人均约 188–206 元，主打 60–90 分钟洗头头疗 + 肩颈按摩，刚好在你的预算里。<span class="highlight">这次只排这一场，把按摩和头疗一起做掉</span>，不再分两天。店里安静，洗头时很容易睡着；提前预约，并说明“妈妈，手法轻一点，要女技师”。想加足部按摩，现场加项目即可，不另占一天。<span class="dur">体验约 1.5 小时</span>。</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=周周沐丝大冲万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
-                    <span class="icon">📍</span> 导航
-                </a>
+                <div class="place-desc">不指定店。14:15 左右在万象天地商场内或周边找一家<span class="highlight">评分 4.7 以上、能同时做洗头头疗 + 肩颈按摩</span>的店；人均约 100–200 元，约 1.5 小时。提前一天在点评/美团看评价，当天先电话确认有空位、有女技师，再上去。<br>到店说明“妈妈，手法轻一点”，<span class="highlight">不要选强力泰式拉伸</span>；想加足部按摩现场加项目即可，不另占一天。</div>
             </div>
         </div>
 
@@ -626,7 +669,7 @@
                     万象天地 · 下午茶 + 躲雨逛街
                     <span class="tag alt">☕ 室内街区</span>
                 </div>
-                <div class="place-desc">做完头疗不要马上冲进雨里，在商场里慢慢逛。推荐找家窗边咖啡坐一会儿：gaga（万象天地店）的鲜果茶 + 松饼，或 % Arabica 热拿铁；顺便看看衣服和家居店。</div>
+                <div class="place-desc">做完按摩头疗不要马上冲进雨里，在商场里慢慢逛。推荐找家窗边咖啡坐一会儿：gaga（万象天地店）的鲜果茶 + 松饼，或 % Arabica 热拿铁；顺便看看衣服和家居店。</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳万象天地&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
@@ -640,7 +683,7 @@
                     金牌陶陶居 · 万象天地店
                     <span class="tag">🥟 广州老字号</span>
                 </div>
-                <div class="place-desc">万象天地 1 层 SL186 号铺（华为旗舰店右后方）；粤菜老字号，环境适合带妈妈慢慢吃。人均约 120–130 元；雨天饭点排队，17:30 左右先取号。<br><span class="highlight">点单建议：</span>两个人别点太多，一只烧鹅例牌 + 两份点心 + 一份青菜刚好。</div>
+                <div class="place-desc">万象天地 1 层 SL186 号铺（华为旗舰店右后方）；粤菜老字号，环境适合带妈妈慢慢吃。人均约 120–130 元；雨天饭点排队，17:30 左右先取号。<br><span class="highlight">点单建议：</span>两个人别点太多，一只烧鹅例牌 + 两份点心 + 一份青菜刚好。<br><span class="highlight">想更专门吃茶点：</span>同商场 LG 有 <strong>蔡澜点心</strong>（鲜虾红米肠、酥皮山楂叉烧包、凤爪，人均约 100–130 元）；陶陶居更适合正餐，蔡澜更偏茶点，二选一即可。</div>
                 <div class="recommend"><strong>必点：</strong>酥皮水牛奶菠萝包 · 烧鹅 · 花胶姜蓉鸡 · 虾饺 · 流沙包</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=金牌陶陶居万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
@@ -688,70 +731,55 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">08:25<br><span class="note">车程≈35min</span></div>
+            <div class="timeline-time">08:35<br><span class="note">车程≈20min</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    去深圳北站
-                    <span class="tag">🚄 城际出发</span>
+                    出发去蛇口邮轮母港
+                    <span class="tag">🚢 坐船去横琴</span>
                 </div>
-                <div class="place-desc">瑞祥居→深圳北约 30–40 分钟；09:05 前到站，留足安检和找站台时间。今天珠海中雨转小雨，带雨衣。</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <div class="place-desc">瑞祥居→蛇口邮轮中心约 15–20 分钟；10:00 的船，建议 09:00 前到港。今天珠海中雨，海上可能颠簸，<span class="highlight">早餐在家吃饱但别太油</span>：鸡蛋 + 面包/粥 + 香蕉，七分饱到八分饱；带一包密封小零食和水上船。妈妈容易晕船的话<span class="highlight">按说明书提前 30–60 分钟吃晕船药</span>；上船选船中后部、面朝前方，少看手机。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=蛇口邮轮母港&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">09:50<br><span class="note">车程1h53</span></div>
+            <div class="timeline-time">09:00<br><span class="note">取票安检</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    G6336 深圳北 → 珠海
-                    <span class="tag must">🎫 现在就抢票</span>
+                    蛇口邮轮中心
+                    <span class="tag">🎫 提前买票</span>
                 </div>
-                <div class="place-desc">09:50 发车，11:43 到珠海站；二等座约 144.5 元。珠海航展周票紧，<span class="highlight">今天先买 12.11 和 12.12 往返票</span>；买不到 G6336 就选更早班次，别拖到出发当天。实际车次以 12306 为准。</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海站&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <div class="place-desc">南山区海运路 1 号；在“招商蛇口邮轮母港”公众号提前买 <span class="highlight">10:00 蛇口→横琴（长隆）</span> 船票，成人约 126.5 元。开航前 15 分钟停止售票、前 10 分钟停止入闸，别压点；带身份证。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=蛇口邮轮中心&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">11:55<br><span class="note">寄存行李</span></div>
+            <div class="timeline-time">10:00<br><span class="note">航程≈100min</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    桔子水晶 · 珠海站拱北口岸
-                    <span class="tag hotel">🏨 建议住1晚</span>
+                    蛇口 → 横琴（长隆）
+                    <span class="tag must">🚢 直达横琴</span>
                 </div>
-                <div class="place-desc">拱北侨光路 37 号，近珠海站和拱北口岸，评分 4.8；去蚝城和金悦轩都顺路。<span class="highlight">建议订这家</span>，约 450 元起/晚，航展周会涨，越早越便宜。先寄存行李，14:00 后才能正式入住。</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=桔子水晶珠海站拱北口岸酒店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <div class="place-desc">约 75 分钟，但 <span class="highlight">周一至周五 10:00 这班约 100 分钟，11:40 到横琴码头</span>，别按 11:15 排。海上风雨可能停航/延误，出发前看“招商蛇口邮轮母港”公告；若停航，改打车去深圳北坐后续高铁或大巴，别在码头干等。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=横琴码头&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">12:15<br><span class="note">午餐</span></div>
+            <div class="timeline-time">11:40<br><span class="note">车程≈15min</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    颓记茶餐厅 · 夏湾店
-                    <span class="tag">🍍 港式快吃</span>
+                    横琴码头 → 珠海长隆
+                    <span class="tag">🚕 直接去园区</span>
                 </div>
-                <div class="place-desc">拱北本地人常去的港式茶餐厅，离酒店和蚝城都近；人均 50–60 元。今天要赶长隆，吃得快一点，不要点太油。</div>
-                <div class="recommend"><strong>必点：</strong>咖喱鱼蛋 · 菠萝油 · 冻奶茶 · 一口叉烧包</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=颓记茶餐厅夏湾店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
-                    <span class="icon">📍</span> 导航
-                </a>
-            </div>
-        </div>
-
-        <div class="timeline-item">
-            <div class="timeline-time">13:05<br><span class="note">车程≈45min</span></div>
-            <div class="timeline-content">
-                <div class="place-name">
-                    打车去珠海长隆
-                    <span class="tag">🚕 跨区</span>
-                </div>
-                <div class="place-desc">拱北→横琴长隆约 35–45 分钟，约 80–100 元；雨天 + 航展车流，按 1 小时预留。路上让妈妈眯一会儿。</div>
+                <div class="place-desc">下船直接打车去长隆，约 10–15 分钟、15–25 元。横琴码头到长隆的免费接驳车近期有调整，<span class="highlight">别把行程压在接驳车上</span>；出租车/网约车最稳，带行李也方便。</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海长隆海洋王国&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
@@ -759,16 +787,101 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">14:00<br><span class="note">玩到烟花</span></div>
+            <div class="timeline-time">12:10<br><span class="note">先寄存</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    珠海长隆海洋王国
+                    长隆安检口 · 寄存行李
+                    <span class="tag must">🧳 行李别拖进园</span>
+                </div>
+                <div class="place-desc">长隆规定<span class="highlight">超过 56×36×23cm 的行李箱不能带进园</span>，园区提供有偿贮存：大件约 30–50 元/件/天，小件约 15–20 元，具体以现场为准。寄存点问安检口/海洋广场工作人员；贵重物品、证件和常用药随身带，别放箱子里。<br><span class="highlight">建议：</span>只带一个 20 寸登机箱或双肩包，妈妈不用拖大箱子走一天。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">12:30<br><span class="note">玩到烟花</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    珠海长隆海洋王国 · 午餐+游玩
                     <span class="tag must">🐋 今日核心</span>
                 </div>
-                <div class="place-desc">12.11 营业 10:00–20:00；标准票 395 元（妈妈还没满 65 岁，按标准票买；满 65 岁才可买 280 元长者票），提前在官方小程序买，刷身份证入园。<br><span class="highlight">妈妈版路线：</span>鲸鲨馆（必看）→ 企鹅馆 → 白鲸馆 → 北极熊馆 → 海豚馆 → 选 2–3 场室内剧场；入园先看长隆 App 当日演出表。雨天放弃户外过山车，<span class="highlight">雨衣比伞实用</span>，园区雨衣约 60–80 元，建议自带。<span class="dur">游玩约 6 小时，含烟花</span>。</div>
+                <div class="place-desc">12.11 营业 10:00–20:00；标准票 395 元（妈妈还没满 65 岁，按标准票买；满 65 岁才可买 280 元长者票），提前在官方小程序买，刷身份证入园。12:30 入园后先在海洋大街/海洋广场 quick lunch，20–30 分钟解决，然后按下面的剧场时间线走。<br><span class="highlight">关键提示：</span>入园第一件事打开长隆 App 看当天演艺时间，白鲸/海豚场次可能前后浮动 30 分钟；以 App 和园区广播为准。雨天优先室内展馆和剧场，户外巡游可能取消。</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海长隆海洋王国&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
+            </div>
+        </div>
+
+        <div class="alt-section">
+            <div class="alt-title">🎭 剧场时间线 · 白鲸 / 海豚 / 鲸鲨（按 12.11 规划，当天以 App 为准）</div>
+            <div class="timeline-item">
+                <div class="timeline-time">13:00<br><span class="note">约45min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        鲸鲨馆
+                        <span class="tag must">🐋 第一优先</span>
+                    </div>
+                    <div class="place-desc">先冲镇馆之宝，巨型亚克力幕墙 + 鲸鲨群游，室内不怕下雨。慢慢看 40–45 分钟，拍照别开闪光灯；从海洋大街过去预留 10 分钟。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">13:45<br><span class="note">提前占座</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        白鲸剧场 · 14:00 场
+                        <span class="tag must">🐳 妈妈最爱</span>
+                    </div>
+                    <div class="place-desc">白鲸剧场约 4000 座，室内恒温，演出约 25 分钟。提前 20–25 分钟到，选<span class="highlight">中间偏后、靠过道</span>的位置，视线好、进出方便；前几排可能被水花溅到。白鲸唱歌、推人、喷水都在这，是全场最治愈的一场。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">14:30<br><span class="note">约30min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        企鹅馆 + 北极熊馆
+                        <span class="tag alt">🐧 顺路室内</span>
+                    </div>
+                    <div class="place-desc">白鲸剧场出来就是极地探险区，先看企鹅和北极熊，室内暖和、雨天最舒服；别在纪念品店停太久，留时间给海豚剧场。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">15:05<br><span class="note">提前占座</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        海豚剧场 · 15:30 场
+                        <span class="tag must">🐬 第二优先</span>
+                    </div>
+                    <div class="place-desc">海豚剧场约 6000 座，演出约 25 分钟；提前 20 分钟到，坐<span class="highlight">中间中区</span>，前排会被水花溅到。看完从海豚湾慢慢走回海洋大街。<br><span class="highlight">取舍：</span>15:00 日间花车巡游和海豚剧场冲突，放弃日间巡游，晚上看 19:15 夜光巡游。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">16:10<br><span class="note">约45min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        白鲸馆 + 海豚馆
+                        <span class="tag alt">🐳 室内展馆</span>
+                    </div>
+                    <div class="place-desc">不是表演，是水下展馆，能看到白鲸和海豚在水里游；人少时贴着玻璃看很治愈，也适合避雨休息。若当天海狮剧场在 17:00 左右，就只逛一个馆。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">17:00<br><span class="note">约25min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        海狮剧场（可选）
+                        <span class="tag alt">🦭 看体力取舍</span>
+                    </div>
+                    <div class="place-desc">如果当天 17:00/17:30 有场，且妈妈还有精神就去看，喜剧风格、轻松好笑；如果已经累了，直接跳过，去横琴海边找晚饭和烟花位。</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">19:15<br><span class="note">约15min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        海洋夜光大巡游（可选）
+                        <span class="tag alt">✨ 雨停才看</span>
+                    </div>
+                    <div class="place-desc">夜光花车从主环道经过，提前在横琴海附近找位置；下雨可能取消。看完直接留在原地等烟花，不用再挤。</div>
+                </div>
             </div>
         </div>
 
@@ -779,7 +892,7 @@
                     园内简单晚餐 · 找烟花位
                     <span class="tag alt">🌙 别空肚子</span>
                 </div>
-                <div class="place-desc">烟花后还要开车去拱北吃生蚝，别让妈妈饿到 21 点。18:30 在园内餐厅简单吃点，或自带面包/饭团垫一口；19:30 左右去<span class="highlight">横琴海/中心湖区</span>找烟花观赏位，别站太靠水边。</div>
+                <div class="place-desc">烟花后还要开车去拱北吃生蚝，别让妈妈饿到 21:30。18:30 在园内餐厅简单吃点，或自带面包/饭团垫一口；19:30 左右去<span class="highlight">横琴海/中心湖区</span>找烟花观赏位，别站太靠水边。</div>
             </div>
         </div>
 
@@ -795,24 +908,24 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">20:20<br><span class="note">车程≈45min</span></div>
+            <div class="timeline-time">20:20<br><span class="note">取行李+上车</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    出园去拱北吃生蚝
-                    <span class="tag">🚕 看完再打车</span>
+                    取行李出园 → 预约专车去拱北
+                    <span class="tag">🚕 烟花散场</span>
                 </div>
-                <div class="place-desc">烟花结束后人流大，别急着挤门口：烟花一结束就往指定网约车上车点走，到了再叫车，预计排队 10–20 分钟。长隆→拱北桂花南路约 40–50 分钟，预计 21:10 左右到店。</div>
+                <div class="place-desc">烟花一结束先去寄存点取行李，再往<span class="highlight">指定网约车上车点</span>走；散场人很多，别在正门口干等。最好在入园时就预约 <span class="highlight">20:35–20:40 的专车/包车</span>，直接到拱北，约 40–50 分钟、90–130 元；现场临时叫车会排很久。行李放后备箱，妈妈先上车歇着。</div>
             </div>
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">21:15<br><span class="note">晚餐</span></div>
+            <div class="timeline-time">21:30<br><span class="note">晚餐</span></div>
             <div class="timeline-content">
                 <div class="place-name">
                     珠海蚝城 · 横琴生蚝海鲜火锅
                     <span class="tag must">🦪 看完烟花吃</span>
                 </div>
-                <div class="place-desc">香洲区桂花南路 88 号（拱北店）；<span class="highlight">营业到次日 05:00</span>，看完烟花再来完全来得及。招牌生蚝鸡煲，现开横琴生蚝奶白肥美，人均 80–100 元，2 人套餐约 198 元。周五+航展人多，<span class="highlight">订位直接改 21:15/21:30</span>，并打电话让店家留桌。<br><span class="highlight">吃法：</span>先喝鸡汤，再下生蚝，<span class="highlight">煮 1–2 分钟就捞</span>，久了会老；最后下炸腐竹和华丰面收尾。</div>
+                <div class="place-desc">香洲区桂花南路 88 号（拱北店）；<span class="highlight">营业到次日 05:00</span>，看完烟花再来完全来得及。招牌生蚝鸡煲，现开横琴生蚝奶白肥美，人均 80–100 元，2 人套餐约 198 元。周五+航展人多，<span class="highlight">订位改 21:30/22:00</span>，并打电话让店家留桌；行李放座位内侧或请店员帮忙看。<br><span class="highlight">吃法：</span>先喝鸡汤，再下生蚝，<span class="highlight">煮 1–2 分钟就捞</span>，久了会老；最后下炸腐竹和华丰面收尾。</div>
                 <div class="recommend"><strong>必点：</strong>生蚝鸡煲 · 现开横琴生蚝 · 走地鸡 · 手打虾滑 · 炸腐竹</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海蚝城横琴生蚝海鲜火锅桂花南路店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
@@ -821,13 +934,19 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">22:30<br><span class="note">回酒店</span></div>
+            <div class="timeline-time">23:05<br><span class="note">入住</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    回酒店泡脚 · 早睡
-                    <span class="tag hotel">🏨 住拱北</span>
+                    大剧院/日月贝附近入住
+                    <span class="tag hotel">🏨 建议1晚</span>
                 </div>
-                <div class="place-desc">打车 5–10 分钟或步行 15 分钟。今天比原计划晚 1 小时，回酒店直接洗漱泡脚，行李今晚先收好；明早 08:30 喝早茶，不用太早起。</div>
+                <div class="place-desc">从蚝城打车约 20 分钟。优先看 <span class="highlight">丽怡酒店（珠海情侣路日月贝大剧院店）</span>：4.8 分、近 3000 条点评，乐园路 1/15 号，步行可达日月贝和情侣路；基础房通常 300–400 元，12.11 航展周可能上浮。<br><strong>400 内更稳的备选：</strong><span class="highlight">潮漫酒店（香洲港日月贝大剧院店）</span>，4.8 分，沿河东路 75 号，约 200–300 元，房型偏小、设施有年代感，但只睡一晚性价比高。订房后打电话让前台留房，今晚到店会晚。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=丽怡酒店珠海情侣路日月贝大剧院店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 丽怡
+                </a>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=潮漫酒店珠海香洲港日月贝大剧院店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 潮漫
+                </a>
             </div>
         </div>
     </div>
@@ -843,13 +962,13 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">08:15<br><span class="note">退房</span></div>
+            <div class="timeline-time">08:00<br><span class="note">退房</span></div>
             <div class="timeline-content">
                 <div class="place-name">
                     退房 · 寄存行李
                     <span class="tag hotel">🧳 轻装逛</span>
                 </div>
-                <div class="place-desc">早餐少吃一点，留给金悦轩。退房后把行李寄存在酒店，下午回来取；今天 12.12 是航展客流峰值，车站会提前拥堵，行程往前赶。</div>
+                <div class="place-desc">早餐少吃一点，留给益健。退房后把行李寄存在酒店，下午回来取；大剧院附近到益健约 15–20 分钟，08:10 前出发。今天 12.12 是航展客流峰值，行程往前赶。</div>
             </div>
         </div>
 
@@ -857,12 +976,12 @@
             <div class="timeline-time">08:30<br><span class="note">早茶1.5h</span></div>
             <div class="timeline-content">
                 <div class="place-name">
-                    金悦轩海鲜酒家 · 拱北店
-                    <span class="tag must">🥟 海景早茶天花板</span>
+                    益健美食大广场 · 北岭店
+                    <span class="tag must">🥟 30年本地早茶</span>
                 </div>
-                <div class="place-desc">情侣南路 265 号日华商业广场 B 区 1–3 层，靠海可看港珠澳大桥；周六 8:00 开市，9 点后排队，<span class="highlight">提前小程序取号/订位</span>。人均 120–200 元，另收 10% 服务费；点单别贪多，虾饺、流沙包、榴莲酥是灵魂。</div>
-                <div class="recommend"><strong>必点：</strong>虾饺 · 流沙包 · 榴莲酥 · 鲍汁凤爪 · 荔湾艇仔粥</div>
-                <a class="nav-btn" href="https://uri.amap.com/search?keyword=金悦轩海鲜酒家拱北店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <div class="place-desc">香洲区北岭岭南路 68 号正邦广场 3 楼（近摩尔广场）；珠海开了 30 多年的粤式早茶大场，本地人常来，08:30 开市。人均约 70–90 元，比海景酒楼实惠很多；点单别贪多，虾饺、烧麦、凤爪、黑金包、吊烧鸡都稳。周末人多，尽量 08:30 到，现场取号。</div>
+                <div class="recommend"><strong>必点：</strong>虾饺皇 · 鲍鱼烧麦皇 · 蒸凤爪 · 黑金包 · 吊烧鸡 · 流沙包</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=益健美食大广场北岭店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
             </div>
@@ -946,7 +1065,7 @@
                     回酒店取行李 → 珠海站
                     <span class="tag">🚕 返程</span>
                 </div>
-                <div class="place-desc">北山大院→酒店约 20 分钟；取行李后去珠海站约 10 分钟。目标是 <span class="highlight">17:06 G6337</span>（19:01 到深圳北）；如果只买到 <span class="highlight">18:14 D942</span>，就在来魅力口岸城多逛 1 小时。航展+周六，务必 16:15 前到站。</div>
+                <div class="place-desc">北山大院→大剧院附近酒店约 30 分钟；取行李后去珠海站约 15–20 分钟。目标是 <span class="highlight">17:06 G6337</span>（19:01 到深圳北）；如果只买到 <span class="highlight">18:14 D942</span>，就在来魅力口岸城多逛 1 小时。航展+周六，务必 16:15 前到站。</div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海站&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
@@ -954,7 +1073,7 @@
         </div>
 
         <div class="timeline-item">
-            <div class="timeline-time">15:15<br><span class="note">候车逛店</span></div>
+            <div class="timeline-time">15:25<br><span class="note">候车逛店</span></div>
             <div class="timeline-content">
                 <div class="place-name">
                     来魅力口岸城 · 手信
@@ -974,7 +1093,7 @@
                     G6337 珠海 → 深圳北
                     <span class="tag must">🚄 早点回家</span>
                 </div>
-                <div class="place-desc">17:06 发车，19:01 到深圳北；如果 G6337 无票，D942 18:14→20:07 也来得及。车上让妈妈睡一会儿，回到深圳吃碗热汤面，早点休息。<span class="highlight">明天 04:55 要出门送机。</span></div>
+                <div class="place-desc">17:06 发车，19:01 到深圳北；如果 G6337 无票，D942 18:14→20:07 也来得及。车上让妈妈睡一会儿，到深圳北直接回家，不再安排深圳行程；晚饭在家附近简单吃，早点休息。<span class="highlight">明天 04:55 要出门送机。</span></div>
                 <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                     <span class="icon">📍</span> 导航
                 </a>
@@ -1046,16 +1165,16 @@
         <div class="card">
             <h3>📌 预约清单 <span class="badge">重要 · 按优先级</span></h3>
             <div class="reminder-box coral">
-                <strong>① 高铁票（最急）</strong>：12.11 <strong>G6336 09:50 深圳北→珠海</strong>；12.12 优先 <strong>G6337 17:06 珠海→深圳北</strong>，备选 D942 18:14。12.12 是珠海航展客流峰值，现在就上 12306 锁票，别等。
+                <strong>① 船票 + 回程高铁（最急）</strong>：12.11 在“招商蛇口邮轮母港”公众号买 <strong>10:00 蛇口→横琴（长隆）</strong> 船票，周五这班约 100 分钟、11:40 到横琴，成人约 126.5 元；关注停航公告，风浪大就别硬等。12.12 优先 <strong>G6337 17:06 珠海→深圳北</strong>，备选 D942 18:14，航展峰值现在就锁票。
             </div>
             <div class="reminder-box coral">
-                <strong>② 长隆门票 + 酒店</strong>：12.11 长隆官方小程序购票，妈妈未满 65 岁，按标准票 395 元买；满 65 岁才可买 280 元长者票。同时订 12.11 珠海住宿，建议 <strong>桔子水晶珠海站拱北口岸</strong>（约 450 元起）或全季拱北口岸，航展周会涨价，尽快锁房。
+                <strong>② 长隆门票 + 酒店</strong>：12.11 长隆官方小程序购票，妈妈未满 65 岁，按标准票 395 元买；满 65 岁才可买 280 元长者票。住宿改到大剧院/日月贝附近：优先 <strong>丽怡酒店（日月贝大剧院店）</strong>，4.8 分，基础房通常 300–400 元；400 内更稳选 <strong>潮漫酒店（香洲港日月贝大剧院店）</strong>，4.8 分，约 200–300 元。航展周会涨，今晚到店约 23 点，订房后让前台留房。
             </div>
             <div class="reminder-box green">
-                <strong>③ 头疗（只排一次）</strong>：12.10 14:15 周周沐丝·大冲万象天地店，洗头头疗 + 肩颈按摩约 90 分钟，人均约 188–206 元，需提前预约。一次把按摩和头疗都做了，12.9 晚餐后直接回家休息。预约时说明“妈妈，手法轻一点，要女技师”。
+                <strong>③ 按摩头疗（不指定店）</strong>：12.10 14:15 左右到万象天地，商场内/周边现场找评分 4.7 以上的店，洗头头疗 + 肩颈按摩约 1.5 小时，人均约 100–200 元。提前一天收藏 2–3 家，当天电话确认空位和女技师；到店说明妈妈手法轻一点，不做强力泰式拉伸。
             </div>
             <div class="reminder-box green">
-                <strong>④ 餐厅订位</strong>：12.11 蚝城桂花南路店（看完烟花，改为 21:15/21:30，电话留桌，营业到次日 05:00）；12.12 金悦轩拱北店（08:30，小程序取号）；12.9 润园四季海岸城店（17:45，现场取号）；12.10 金牌陶陶居（17:45，现场取号）。
+                <strong>④ 餐厅订位</strong>：12.11 蚝城桂花南路店（看完烟花，改为 21:30/22:00，电话留桌，营业到次日 05:00）；12.12 益健美食大广场北岭店（08:30 到，现场取号）；12.9 润园四季海岸城店（17:45，现场取号）；12.10 金牌陶陶居（17:45，现场取号）。
             </div>
             <div class="reminder-box">
                 <strong>⑤ 免费景点</strong>：南头古城、蛇口老街、海上世界、情侣路/日月贝、珠海渔女都不收门票；把预算留给长隆、头疗和吃。
@@ -1068,13 +1187,15 @@
         <div class="card">
             <h3>🎒 行前准备</h3>
             <ul>
-                <li><span class="emoji">🆔</span> <strong>证件</strong> · 身份证（高铁、飞机、长隆入园、酒店入住都要用）</li>
+                <li><span class="emoji">🆔</span> <strong>证件</strong> · 身份证（高铁、船、飞机、长隆入园、酒店入住都要用）</li>
                 <li><span class="emoji">🌧️</span> <strong>雨具</strong> · 折叠伞 + 长隆雨衣；12.10 深圳暴雨，鞋要防滑、最好防水</li>
                 <li><span class="emoji">🧥</span> <strong>穿衣</strong> · 12.8 短袖加薄外套；12.9–12.11 降温到 15–20℃，带薄羽绒/风衣</li>
                 <li><span class="emoji">👟</span> <strong>鞋子</strong> · 南头古城石板路、长隆园区都费脚，穿软底防滑运动鞋</li>
-                <li><span class="emoji">💊</span> <strong>药品</strong> · 妈妈常用药、晕车药、创可贴、肠胃药；按摩/头疗前说明腰颈情况</li>
+                <li><span class="emoji">💊</span> <strong>药品</strong> · 妈妈常用药、晕车/晕船药、创可贴、肠胃药；按摩/头疗前说明腰颈情况</li>
+                <li><span class="emoji">🚢</span> <strong>晕船/晕车</strong> · 茶苯海明（乘晕宁）按说明书提前 30–60 分钟服；东莨菪碱贴片需先咨询药师；有青光眼、前列腺增生、心脏病等先问医生。姜糖、酸梅、薄荷糖备用</li>
+                <li><span class="emoji">🍞</span> <strong>路餐</strong> · 早餐吃饱但别太油：鸡蛋 + 面包/粥 + 水果；带独立包装面包、饭团、坚果、巧克力、牛肉干和水，园内午餐尽量快</li>
                 <li><span class="emoji">🔋</span> <strong>其他</strong> · 充电宝、纸巾、保温杯；高铁上给妈妈备点小零食</li>
-                <li><span class="emoji">📲</span> <strong>预约</strong> · 长隆小程序、12306、周周沐丝、蚝城/金悦轩，逐项确认</li>
+                <li><span class="emoji">📲</span> <strong>预约</strong> · 长隆小程序、12306、蚝城/益健；按摩头疗当天在万象天地附近找，提前电话问空位</li>
             </ul>
         </div>
 
@@ -1095,8 +1216,8 @@
                     <span class="food-desc">拱北·珠海蚝城；横琴生蚝 + 走地鸡，生蚝煮1–2分钟就捞</span>
                 </div>
                 <div class="food-item-detail">
-                    <span class="food-name">海景早茶</span>
-                    <span class="food-desc">拱北·金悦轩；虾饺、流沙包、榴莲酥，配港珠澳大桥海景</span>
+                    <span class="food-name">珠海本地早茶</span>
+                    <span class="food-desc">北岭·益健美食大广场；虾饺、烧麦、凤爪、吊烧鸡，人均约 70–90</span>
                 </div>
                 <div class="food-item-detail">
                     <span class="food-name">顺德双皮奶</span>
@@ -1139,6 +1260,12 @@
                     <a class="nav-btn" href="https://uri.amap.com/search?keyword=客语山河之鲜万象天地臻品店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 万象天地店</a>
                 </div>
                 <div class="chain-item">
+                    <div class="chain-name">云海肴 · 云南菜 <span class="chain-tag">酸辣</span></div>
+                    <div class="chain-desc">想吃得酸辣一点时选它；海岸城 5F、万象天地里巷 3F 都有，<strong>12.9 可替换椰子鸡</strong>。推荐酸汤鱼、黑三剁炒米线、傣味鬼鸡、汽锅鸡；人均约 100–130 元。可以让厨房少放辣、酸味保留。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=云海肴海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 海岸城店</a>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=云海肴万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 万象天地店</a>
+                </div>
+                <div class="chain-item">
                     <div class="chain-name">蔡澜点心 · 粤菜 <span class="chain-tag">港式点心</span></div>
                     <div class="chain-desc">深圳起家，主要开在北上广深杭；<strong>12.10 万象天地 LG</strong> 适合轻午餐/下午茶，海岸城 1F 也有。推荐酥皮山楂叉烧包、鲜虾红米肠、豉汁凤爪；人均约 100–130 元。</div>
                     <a class="nav-btn" href="https://uri.amap.com/search?keyword=蔡澜点心万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 万象天地店</a>
@@ -1171,8 +1298,11 @@
         </div>
 
         <div class="quick-actions">
-            <a href="https://uri.amap.com/search?keyword=桔子水晶珠海站拱北口岸酒店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
-                <span class="icon">🏨</span> 珠海酒店
+            <a href="https://uri.amap.com/search?keyword=丽怡酒店珠海情侣路日月贝大剧院店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">🏨</span> 大剧院住宿
+            </a>
+            <a href="https://uri.amap.com/search?keyword=蛇口邮轮母港&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">🚢</span> 蛇口码头
             </a>
             <a href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
                 <span class="icon">🚄</span> 深圳北
@@ -1200,7 +1330,7 @@
         { name: '傣味舂米线', desc: '南头古城·岩玉和舂舂；清汤给妈妈、酸辣舂米线自己吃，配舂鸡脚' },
         { name: '原味椰子鸡', desc: '海岸城·润园四季；清甜不辣，先喝汤再下竹笙马蹄' },
         { name: '生蚝鸡煲', desc: '拱北·珠海蚝城；横琴生蚝 + 走地鸡，生蚝煮1–2分钟就捞' },
-        { name: '海景早茶', desc: '拱北·金悦轩；虾饺、流沙包、榴莲酥，配港珠澳大桥海景' },
+        { name: '珠海本地早茶', desc: '北岭·益健美食大广场；虾饺、烧麦、凤爪、吊烧鸡，人均约 70–90' },
         { name: '顺德双皮奶', desc: '海韵城·顺誉信；奶香厚、口感滑，饭后甜品刚刚好' },
         { name: '澳门葡挞', desc: '海韵城·PAUL KEL 葡记；现烤酥皮，上车前带两只' },
         { name: '粤式烧鹅', desc: '万象天地·金牌陶陶居；皮脆肉嫩，配酸甜梅子酱' },
@@ -1208,7 +1338,7 @@
         { name: '花胶姜蓉鸡', desc: '万象天地·金牌陶陶居；暖胃胶质，妈妈会喜欢' },
         { name: '腊味煲仔饭', desc: '润园四季；锅巴香脆，椰子鸡的黄金搭档' },
         { name: '咖喱鱼蛋', desc: '拱北·颓记茶餐厅；港式街头味，热辣弹牙' },
-        { name: '流沙包', desc: '金悦轩；咸蛋黄流心，趁热吃小心烫' }
+        { name: '流沙包', desc: '益健；咸蛋黄流心，趁热吃小心烫' }
     ];
     const DISPLAY_COUNT = 8;
 
@@ -1241,6 +1371,31 @@
         backTopBtn.addEventListener('click', function() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+
+        // ===== 城市氛围：看到珠海两天时，背景慢慢转成海蓝色 =====
+        function updateCityTheme() {
+            const probe = window.innerHeight * 0.45;
+            const cards = document.querySelectorAll('.card[id^="day-"]');
+            let active = null;
+            cards.forEach(function(card) {
+                const rect = card.getBoundingClientRect();
+                if (rect.top <= probe && rect.bottom > probe) active = card;
+            });
+            const isZhuhai = !!active && (active.id === 'day-4' || active.id === 'day-5');
+            document.body.classList.toggle('zhuhai-mode', isZhuhai);
+        }
+        let themeTick = false;
+        function scheduleCityTheme() {
+            if (themeTick) return;
+            themeTick = true;
+            window.requestAnimationFrame(function() {
+                updateCityTheme();
+                themeTick = false;
+            });
+        }
+        window.addEventListener('scroll', scheduleCityTheme, { passive: true });
+        window.addEventListener('resize', scheduleCityTheme);
+        updateCityTheme();
     });
 </script>
 
