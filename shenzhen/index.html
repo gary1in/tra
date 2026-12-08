@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<!-- 版本 v1.4 · 2026-12-08 · 新增深圳/一线城市热门连锁餐厅备选 -->
+<!-- 版本 v1.3 · 2026-12-08 · 头疗按摩合并到 12.10 一次完成，12.9 晚餐后回家休息 -->
+<!-- 版本 v1.2 · 2026-12-08 · 取消全部博物馆：深圳改蛇口老街+海上世界，珠海改北山大院 -->
+<!-- 版本 v1.1 · 2026-12-08 · 根据确认信息更新：瑞祥居家址、岩玉和舂舂、桔子水晶、周周沐丝、妈妈未满65岁 -->
+<!-- 初版 v1.0 · 2026-12-08 · 深圳-珠海妈妈之旅 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="深圳-珠海六日妈妈之旅：南头古城、蛇口老街、深圳湾、长隆海洋王国、珠海情侣路与早茶，含按摩头疗、餐厅推荐和高德导航">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏙️</text></svg>">
+    <title>深珠双城之旅 · 妈妈行程导航</title>
+    <style>
+        /* ===== 主题：深圳都市青绿 + 珠海海风 ===== */
+        :root {
+            --bg: #edf4f1;
+            --ink: #263a36;
+            --card: #ffffffec;
+            --card-line: #d9e8e2;
+            --head-a: #d7eee4;
+            --head-b: #bfe2d4;
+            --title: #174b3f;
+            --accent: #2f8a6e;
+            --btn-a: #46a887;
+            --btn-b: #2f7f65;
+            --coral-a: #e0836a;
+            --coral-b: #d06a50;
+            --time-bg: #dff1e9;
+            --time-line: #c4e2d5;
+            --time-ink: #0c5a47;
+            --tag-bg: #e2f0eb;
+            --tag-ink: #406f61;
+            --hotel-bg: #ece5d5;
+            --hotel-ink: #7a6244;
+            --must-bg: #f7ddd4;
+            --must-ink: #a5503c;
+            --alt-bg: #e0ecdd;
+            --alt-ink: #4a6e46;
+            --rec-bg: #eef6f2;
+            --rec-line: #d5e8df;
+            --rec-ink: #2f7a5c;
+            --hl: #2f7a86;
+            --dur: #a5713c;
+            --desc: #40585c;
+            --muted: #7ba0a6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+            background: var(--bg); color: var(--ink);
+            padding: 24px 16px 44px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 480px; margin: 0 auto; }
+
+        /* ===== 顶部标题 ===== */
+        .page-header {
+            text-align: center; padding: 20px 16px 22px; margin-bottom: 16px;
+            background: linear-gradient(145deg, var(--head-a), var(--head-b));
+            border-radius: 24px; box-shadow: 0 6px 20px rgba(47,138,110,0.13);
+            position: relative; overflow: hidden;
+        }
+        .page-header::after {
+            content: '🌉'; position: absolute; bottom: 8px; right: 16px; font-size: 34px;
+            opacity: 0.20; transform: rotate(-8deg); pointer-events: none;
+        }
+        .page-header h1 { font-size: 28px; font-weight: 600; letter-spacing: 2px; color: var(--title); position: relative; z-index: 1; }
+        .page-header h1 span { color: var(--accent); font-weight: 300; }
+        .page-header .sub { font-size: 14px; color: var(--desc); margin-top: 4px; letter-spacing: 1px; font-weight: 300; position: relative; z-index: 1; }
+        .page-header .hotel-info {
+            margin-top: 10px; font-size: 12.5px; background: rgba(255,255,255,0.68);
+            padding: 7px 16px; border-radius: 18px; display: inline-block; color: var(--title);
+            border: 1px solid rgba(255,255,255,0.55); backdrop-filter: blur(4px); position: relative; z-index: 1; line-height: 1.7;
+        }
+        .page-header .hotel-info strong { color: var(--btn-b); font-weight: 600; }
+
+        /* ===== 天气条 ===== */
+        .weather-panel {
+            background: var(--card); border: 1px solid var(--card-line); border-radius: 18px;
+            padding: 12px 12px 10px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .weather-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .weather-head strong { font-size: 13px; color: var(--title); }
+        .weather-head span { font-size: 10.5px; color: var(--muted); }
+        .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .weather-day {
+            background: var(--rec-bg); border: 1px solid var(--rec-line); border-radius: 12px;
+            padding: 7px 5px 6px; text-align: center; line-height: 1.25;
+        }
+        .weather-day .w-date { font-size: 10.5px; color: var(--tag-ink); font-weight: 600; }
+        .weather-day .w-icon { font-size: 17px; display: block; margin: 2px 0 1px; }
+        .weather-day .w-city { font-size: 9.5px; color: var(--muted); }
+        .weather-day .w-temp { font-size: 11.5px; color: var(--title); font-weight: 600; }
+        .weather-day .w-note { font-size: 9.5px; color: var(--dur); margin-top: 1px; }
+        .weather-copy { font-size: 11.5px; color: var(--desc); margin-top: 8px; line-height: 1.6; }
+        .weather-copy strong { color: var(--hl); }
+
+        /* ===== 日期导航（吸顶） ===== */
+        html { scroll-behavior: smooth; }
+        .day-tabs {
+            display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap;
+            position: sticky; top: 10px; z-index: 90; padding: 8px;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 44px;
+        }
+        .card { scroll-margin-top: 86px; }
+        .day-tabs a {
+            text-decoration: none; font-size: 12.5px; font-weight: 500; padding: 6px 12px;
+            border-radius: 40px; background: #ffffffd9; color: var(--desc); transition: all 0.2s;
+            border: 1px solid var(--time-line); letter-spacing: 0.2px;
+        }
+        .day-tabs a:active { transform: scale(0.94); background: var(--time-bg); }
+        .day-tabs a.hl { border-color: var(--accent); color: var(--btn-b); font-weight: 600; }
+
+        /* ===== 卡片 ===== */
+        .card {
+            background: var(--card); border-radius: 20px; padding: 20px 16px 16px; margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid var(--card-line);
+        }
+        .day-header { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--card-line); margin-bottom: 14px; flex-wrap: wrap; }
+        .day-header .day-emoji { font-size: 22px; line-height: 1; }
+        .day-header .day-label { font-size: 19px; font-weight: 600; color: var(--title); letter-spacing: 0.5px; }
+        .day-header .day-date { font-size: 13px; color: var(--tag-ink); margin-left: auto; background: var(--time-bg); padding: 2px 14px; border-radius: 40px; font-weight: 500; white-space: nowrap; }
+
+        /* ===== 行程条目 ===== */
+        .timeline-item { display: flex; gap: 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--card-line); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-time {
+            flex: 0 0 62px; font-size: 15px; font-weight: 700; color: var(--time-ink); letter-spacing: 0.2px;
+            background: var(--time-bg); border: 1px solid var(--time-line); border-radius: 12px;
+            padding: 5px 4px; text-align: center; align-self: flex-start; font-variant-numeric: tabular-nums;
+        }
+        .timeline-time .note { font-weight: 500; font-size: 10.5px; color: var(--btn-b); display: block; margin-top: 2px; line-height: 1.3; }
+        .timeline-content { flex: 1; min-width: 0; }
+        .timeline-content .place-name { font-size: 16px; font-weight: 600; color: var(--title); display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+        .timeline-content .place-name .tag { font-size: 10px; font-weight: 500; padding: 1px 12px; border-radius: 30px; background: var(--tag-bg); color: var(--tag-ink); letter-spacing: 0.3px; }
+        .timeline-content .place-name .tag.hotel { background: var(--hotel-bg); color: var(--hotel-ink); }
+        .timeline-content .place-name .tag.must { background: var(--must-bg); color: var(--must-ink); }
+        .timeline-content .place-name .tag.alt { background: var(--alt-bg); color: var(--alt-ink); }
+        .timeline-content .place-desc { font-size: 13px; color: var(--desc); margin-top: 2px; line-height: 1.6; }
+        .timeline-content .place-desc .highlight { color: var(--hl); font-weight: 500; }
+        .timeline-content .place-desc .dur { color: var(--dur); font-weight: 500; }
+        .recommend { font-size: 12px; color: var(--desc); margin-top: 4px; background: var(--rec-bg); padding: 2px 10px; border-radius: 20px; display: inline-block; border: 1px solid var(--rec-line); }
+        .recommend strong { font-weight: 600; color: var(--rec-ink); }
+
+        /* ===== 导航按钮 ===== */
+        .nav-btn {
+            display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 500; color: #fff;
+            background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
+            padding: 4px 18px 4px 14px; border-radius: 40px; text-decoration: none; transition: all 0.2s;
+            border: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+            letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+        .nav-btn:active { transform: scale(0.94); filter: brightness(0.92); }
+        .nav-btn .icon { font-size: 13px; margin-right: 4px; }
+        .nav-btn.coral { background: linear-gradient(135deg, var(--coral-a), var(--coral-b)); }
+
+        /* ===== 备选区块 ===== */
+        .alt-section { margin-top: 8px; padding: 12px 14px 8px; background: var(--rec-bg); border-radius: 14px; border-left: 3px solid var(--btn-a); }
+        .alt-section .alt-title { font-size: 11px; font-weight: 600; color: var(--tag-ink); letter-spacing: 0.8px; margin-bottom: 4px; }
+        .alt-section .timeline-item { border-bottom: 1px solid var(--rec-line); padding: 6px 0 10px; }
+        .alt-section .timeline-item:last-child { border-bottom: none; }
+        .alt-section .timeline-time { flex: 0 0 54px; font-size: 12.5px; }
+        .alt-section .timeline-content .place-name { font-size: 14px; }
+        .alt-section .timeline-content .place-desc { font-size: 12px; }
+        .alt-section .nav-btn { font-size: 11px; padding: 3px 14px 3px 12px; }
+
+        .divider { border-top: 1px solid var(--card-line); margin: 12px 0 10px; }
+        .section-label { font-size: 13px; font-weight: 500; color: var(--desc); margin-bottom: 6px; letter-spacing: 0.3px; }
+
+        /* ===== 底部信息 ===== */
+        .footer-section { margin-top: 24px; }
+        .footer-section .card { background: color-mix(in srgb, var(--bg) 40%, #fff); border-color: var(--card-line); }
+        .footer-section h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; color: var(--title); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .footer-section h3 .badge { font-size: 11px; font-weight: 500; background: var(--time-bg); padding: 1px 14px; border-radius: 40px; color: var(--tag-ink); }
+        .footer-section ul { list-style: none; padding: 0; font-size: 13px; line-height: 2.0; color: var(--desc); }
+        .footer-section ul li { display: flex; align-items: flex-start; gap: 8px; padding: 2px 0; }
+        .footer-section ul li .emoji { flex: 0 0 22px; }
+
+        .food-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+        .chain-list { display: flex; flex-direction: column; gap: 8px; }
+        .chain-item { background: var(--rec-bg); border: 1px solid var(--rec-line); border-radius: 12px; padding: 8px 11px 7px; }
+        .chain-item .chain-name { font-size: 14px; font-weight: 600; color: var(--title); display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+        .chain-item .chain-name .chain-tag { font-size: 10px; font-weight: 500; color: var(--tag-ink); background: var(--tag-bg); padding: 1px 10px; border-radius: 20px; white-space: nowrap; }
+        .chain-item .chain-desc { font-size: 12px; color: var(--desc); line-height: 1.5; margin-top: 2px; }
+        .chain-item .chain-desc strong { color: var(--rec-ink); font-weight: 600; }
+        .chain-item .nav-btn { font-size: 11px; padding: 3px 14px 3px 12px; margin-top: 4px; }
+        .food-item-detail { display: flex; align-items: flex-start; gap: 10px; padding: 6px 10px 6px 12px; background: var(--rec-bg); border-radius: 12px; border: 1px solid var(--rec-line); }
+        .food-item-detail .food-name { font-weight: 600; color: var(--title); min-width: 86px; font-size: 14px; }
+        .food-item-detail .food-desc { font-size: 12px; color: var(--desc); line-height: 1.4; }
+        .refresh-btn {
+            display: inline-block; margin-top: 12px; padding: 6px 24px;
+            background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); color: #fff; border: none;
+            border-radius: 40px; font-size: 14px; font-weight: 500; letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: all 0.2s; cursor: pointer; touch-action: manipulation;
+        }
+        .refresh-btn:active { transform: scale(0.94); filter: brightness(0.92); }
+
+        .reminder-box { background: var(--rec-bg); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 10px; margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--desc); }
+        .reminder-box strong { color: var(--hl); }
+        .reminder-box.coral { border-left-color: var(--coral-a); background: #fdf3ee; }
+        .reminder-box.coral strong { color: #b0603f; }
+        .reminder-box.green { border-left-color: #7fae7b; background: #f2f7ef; }
+        .reminder-box.green strong { color: #4e7a46; }
+
+        .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
+        .quick-actions a {
+            text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 40px;
+            background: #ffffffec; color: var(--desc); border: 1px solid var(--time-line); transition: all 0.15s;
+            display: inline-flex; align-items: center; gap: 6px; touch-action: manipulation;
+        }
+        .quick-actions a:active { background: var(--time-bg); transform: scale(0.95); }
+        .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--card-line); }
+
+        .back-top {
+            position: fixed; right: 14px; bottom: 76px; width: 42px; height: 42px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); color: #fff; font-size: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25); cursor: pointer; display: none; align-items: center;
+            justify-content: center; z-index: 95; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .back-top:active { transform: scale(0.92); }
+
+        @media (max-width: 400px) {
+            body { padding: 14px 10px 30px; }
+            .page-header h1 { font-size: 24px; }
+            .timeline-time { flex: 0 0 52px; font-size: 13px; }
+            .timeline-content .place-name { font-size: 14px; }
+            .card { padding: 14px 12px 12px; }
+            .nav-btn { font-size: 11px; padding: 3px 14px 3px 12px; }
+            .day-tabs a { font-size: 11px; padding: 4px 9px; }
+            .day-header .day-label { font-size: 17px; }
+            .weather-grid { grid-template-columns: repeat(2, 1fr); }
+            .food-item-detail .food-name { min-width: 72px; font-size: 13px; }
+            .food-item-detail .food-desc { font-size: 11px; }
+        }
+        @media (min-width: 600px) { body { padding: 32px 24px; } }
+        @media print {
+            body { background: #fff; }
+            .card { box-shadow: none; border: 1px solid #ccc; }
+            .quick-actions, .day-tabs, .back-top { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ==================== 标题 ==================== -->
+    <div class="page-header">
+        <h1>🏙️ 深珠双城<span>妈妈之旅</span></h1>
+        <div class="sub">2026.12.08 周二 — 12.13 周日 · 6 天 5 晚 · 松弛版</div>
+        <div class="hotel-info">
+            🏠 深圳家中 · 瑞祥居（中山公园站）→ <strong>🏨 珠海桔子水晶（建议 · 12.11 一晚 · 侨光路37号）</strong>
+        </div>
+    </div>
+
+    <!-- ==================== 天气 ==================== -->
+    <div class="weather-panel">
+        <div class="weather-head">
+            <strong>🌧️ 一周天气 · 中国天气网 12/8 07:30 更新</strong>
+            <span>出发前再刷新</span>
+        </div>
+        <div class="weather-grid">
+            <div class="weather-day">
+                <div class="w-date">12.8 周二</div>
+                <span class="w-icon">🌧️</span>
+                <div class="w-city">深圳</div>
+                <div class="w-temp">28 / 24℃</div>
+                <div class="w-note">中雨转雷阵雨</div>
+            </div>
+            <div class="weather-day">
+                <div class="w-date">12.9 周三</div>
+                <span class="w-icon">⛈️</span>
+                <div class="w-city">深圳</div>
+                <div class="w-temp">25 / 16℃</div>
+                <div class="w-note">大雨转雷阵雨</div>
+            </div>
+            <div class="weather-day">
+                <div class="w-date">12.10 周四</div>
+                <span class="w-icon">🌧️</span>
+                <div class="w-city">深圳</div>
+                <div class="w-temp">18 / 15℃</div>
+                <div class="w-note">暴雨转小雨</div>
+            </div>
+            <div class="weather-day">
+                <div class="w-date">12.11 周五</div>
+                <span class="w-icon">🌦️</span>
+                <div class="w-city">珠海</div>
+                <div class="w-temp">20 / 16℃</div>
+                <div class="w-note">中雨转小雨</div>
+            </div>
+            <div class="weather-day">
+                <div class="w-date">12.12 周六</div>
+                <span class="w-icon">🌦️</span>
+                <div class="w-city">珠海</div>
+                <div class="w-temp">21 / 19℃</div>
+                <div class="w-note">小雨</div>
+            </div>
+            <div class="weather-day">
+                <div class="w-date">12.13 周日</div>
+                <span class="w-icon">🌦️</span>
+                <div class="w-city">深圳</div>
+                <div class="w-temp">24 / 16℃</div>
+                <div class="w-note">小雨</div>
+            </div>
+        </div>
+        <div class="weather-copy">
+            <strong>降温 + 连续降雨</strong>：12.8 还像夏天，12.10 直接降到 15℃ 左右，之后小幅回升。带一件薄羽绒/风衣、折叠伞、防滑鞋；长隆那天带雨衣，比伞好用。
+        </div>
+    </div>
+
+    <!-- ==================== 日期跳转 ==================== -->
+    <div class="day-tabs">
+        <a href="#day-1" class="hl">12.8</a>
+        <a href="#day-2">12.9</a>
+        <a href="#day-3">12.10</a>
+        <a href="#day-4">12.11</a>
+        <a href="#day-5">12.12</a>
+        <a href="#day-6">12.13</a>
+    </div>
+
+    <!-- 微信内唤起高德App提示（固定文案） -->
+    <div class="reminder-box" style="margin:-8px 0 12px;font-size:12px;">
+        <strong>📱 微信内使用</strong>：点击「导航」后若未自动打开高德地图 App，请在打开的页面中点击「打开高德地图」按钮；若仍无反应，点右上角「···」→「在浏览器打开」后重试即可直接唤起 App 导航。
+    </div>
+    <!-- 硬提醒 -->
+    <div class="reminder-box coral" style="margin:0 0 18px;font-size:12px;">
+        <strong>⚠️ 三个硬提醒</strong>：<br>
+        ① <strong>撞上珠海航展</strong>（12.7–12.13），12.12 是客流峰值——往返高铁票、珠海酒店现在就订，车站至少提前 45–60 分钟到；<br>
+        ② <strong>12.10 深圳暴雨</strong>，户外全改室内；12.11 长隆以室内展馆+剧场为主，暴雨时部分户外演出可能暂停；<br>
+        ③ <strong>12.13 妈妈 07:00 早班机</strong>，04:55 必须上车，提前一晚约送机车 + 网上值机。
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第1天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-1">
+        <div class="day-header">
+            <span class="day-emoji">✈️</span>
+            <span class="day-label">接机 · 安顿 · 南头古城</span>
+            <span class="day-date">12月8日 · 周二</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">16:00<br><span class="note">落地</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    深圳宝安国际机场 T3
+                    <span class="tag">🛬 抵达</span>
+                </div>
+                <div class="place-desc">妈妈航班 16:00 落地，到接机口等候；今天有雨，行李提取 + 出站按 40 分钟算。接到人先喝口热水，外套提前备在车上。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳宝安国际机场T3航站楼&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">16:45<br><span class="note">车程≈30min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回家放行李 · 瑞祥居
+                    <span class="tag hotel">🏠 到家</span>
+                </div>
+                <div class="place-desc">机场→中山公园站瑞祥居约 25–35 分钟，比原计划近很多。到家先换鞋、洗手、喝热水，<span class="highlight">给妈妈 25 分钟缓一缓</span>，不急着出门。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">18:10<br><span class="note">车程≈10min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    出发去南头古城
+                    <span class="tag">🚕 离家很近</span>
+                </div>
+                <div class="place-desc">瑞祥居到南头古城只有约 1.5 公里，打车 6–10 分钟，地铁 12 号线中山公园→南头古城只有 1 站。古城免费、全天开放，晚上灯亮起来比白天更有氛围。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=南头古城&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">18:20<br><span class="note">逛40min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    南头古城
+                    <span class="tag must">🌆 今晚主场</span>
+                </div>
+                <div class="place-desc">深圳 1700 年历史的古县城，也是“深港历史文化之根”。晚上先逛<span class="highlight">南城门、中山南街、报德广场</span>，石板路 + 骑楼灯光很有味道，逛 30–40 分钟正好去吃饭。雨后路滑，穿防滑鞋。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=南头古城&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">19:00<br><span class="note">晚餐</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    岩玉和舂舂 · 云南傣味现舂鸡脚
+                    <span class="tag">🍜 你的最爱</span>
+                </div>
+                <div class="place-desc">南头古城中山西街 28 号-42 号 34 号 101，地铁 12 号线南头古城站 C 口步行约 610 米；人均约 57–58 元。这次不换花样，直接带妈妈来你最喜欢的那家。<br><span class="highlight">点单建议：</span>米线有清汤和酸辣舂米线，妈妈怕辣就点清汤，你吃舂米线；招牌舂鸡脚一定要试，酸辣开胃。饭点可能排队 10–20 分钟，先取号再逛。</div>
+                <div class="recommend"><strong>必点：</strong>清汤米线 · 傣味舂米线 · 舂鸡脚 · 虾酱空心菜 · 青柠檬撒撇大虾</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=岩玉和舂舂南头古城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">20:15<br><span class="note">视体力</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    饭后夜逛 · 早点回家
+                    <span class="tag alt">🌙 松弛选项</span>
+                </div>
+                <div class="place-desc">沿中山南街慢慢走，看看文创小店和城门夜景，约 30–40 分钟，21:00 前打车回家（约 10 分钟）。如果雨大或妈妈累了，吃完直接走，<span class="highlight">不要硬撑</span>。今晚 22:00 前休息，明天我还要上班。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第2天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-2">
+        <div class="day-header">
+            <span class="day-emoji">🍢</span>
+            <span class="day-label">蛇口老街 · 海上世界 · 椰子鸡</span>
+            <span class="day-date">12月9日 · 周三</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">上午<br><span class="note">上班</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    我上班 · 妈妈在家休息
+                    <span class="tag alt">😴 睡到自然醒</span>
+                </div>
+                <div class="place-desc">今天大雨，不给妈妈安排早出门。家里吃早餐、慢慢收拾；把伞、薄外套放在门口，中午我回来接。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">12:00<br><span class="note">午休</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回家午饭 + 午休
+                    <span class="tag">🍚 家里吃</span>
+                </div>
+                <div class="place-desc">简单吃、不折腾，13:20 从瑞祥居出门。今天换一种玩法，去有烟火气的蛇口老街；雨大就少走露天段。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">13:45<br><span class="note">车程≈20min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    出发去蛇口老街
+                    <span class="tag">🚕 市井路线</span>
+                </div>
+                <div class="place-desc">瑞祥居→蛇口老街约 20–25 分钟。今天不赶景点，带妈妈看看深圳最有生活气的老街区：骑楼、市场、街坊小店，走累了就找店坐下。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=蛇口老街&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">14:05<br><span class="note">逛1h15</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    蛇口老街 · 老街小吃
+                    <span class="tag must">🍢 老深圳烟火气</span>
+                </div>
+                <div class="place-desc">沿老街慢慢走，骑楼下能躲雨；石板路湿滑，别穿白鞋。小吃只点小份尝味道，<span class="highlight">留着肚子给晚上的椰子鸡</span>。<br><span class="highlight">推荐：</span>嘉华小吃（招牌粽、腊味煲仔饭，人均约 30 元）、百草堂祖传凉茶铺（龟苓膏/凉茶，人均约 20 元）、德记烧腊（1996 年老店，烧鹅/叉烧，人均约 80 元，可点小份）。<span class="dur">游玩约 1 小时 15 分</span>。</div>
+                <div class="recommend"><strong>小份尝味：</strong>嘉华粽子 · 腊味煲仔饭 · 百草堂龟苓膏 · 德记烧鹅</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=蛇口老街&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">15:25<br><span class="note">游玩1h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    海上世界 · 明华轮
+                    <span class="tag alt">🌊 海边地标</span>
+                </div>
+                <div class="place-desc">蛇口老街→海上世界约 2 公里，打车 8–10 分钟。看看明华轮和海上世界广场；雨大就进汇港购物中心，找家咖啡店坐着歇脚，等雨小再出来拍照。<span class="dur">游玩约 1 小时</span>。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=海上世界&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">16:30<br><span class="note">车程≈20min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    打车去海岸城
+                    <span class="tag">🚕 晚餐</span>
+                </div>
+                <div class="place-desc">海上世界→海岸城约 15–20 分钟；17:00 前到，先到 4 楼取号，再去逛一逛。吃完直接回家休息，今天不排按摩，留给明天一次做头疗。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=海岸城购物中心&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">17:45<br><span class="note">晚餐</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    润园四季椰子鸡 · 南山海岸城店
+                    <span class="tag">🥥 清甜不辣</span>
+                </div>
+                <div class="place-desc">海岸城购物中心 4 楼 401，深圳本地椰子鸡老牌连锁；汤清甜、鸡肉嫩，适合妈妈口味。人均 100–130 元，饭点排队 30 分钟起，建议 17:15 先取号。<br><span class="highlight">点单技巧：</span>先喝一碗原汤，再下竹笙和马蹄；鸡煮 3–5 分钟就吃，别煮老。</div>
+                <div class="recommend"><strong>必点：</strong>原味椰子鸡 · 珍珠马蹄 · 竹笙 · 腊味煲仔饭 · 椰子冻</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=润园四季椰子鸡火锅南山海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">19:15<br><span class="note">回家</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回家休息 · 早点睡
+                    <span class="tag">🛏️ 今晚不排按摩</span>
+                </div>
+                <div class="place-desc">吃完椰子鸡直接回家，后海→中山公园站约 10–15 分钟。今天不排按摩，让妈妈早点休息、养好精神；明天下午在万象天地一次做“头疗 + 肩颈按摩”。</div>
+            </div>
+        </div>
+
+        <div class="alt-section">
+            <div class="alt-title">🌧️ 雨实在太大 · 直接切室内</div>
+            <div class="timeline-item">
+                <div class="timeline-time">14:00<br><span class="note">备选</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        海上世界 · 汇港购物中心
+                        <span class="tag alt">☕ 跳过露天段</span>
+                    </div>
+                    <div class="place-desc">如果雨大到走不了路，就跳过蛇口老街，直接到海上世界；只在汇港购物中心里逛和喝咖啡，15:45 提前去海岸城休息。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=海上世界汇港购物中心&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                        <span class="icon">📍</span> 导航
+                    </a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-time">16:00<br><span class="note">雨停才去</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        女娲滨海公园
+                        <span class="tag alt">🌊 海边散步</span>
+                    </div>
+                    <div class="place-desc">就在海上世界旁边，雨停可以多走 20 分钟看看海；风大湿滑，别靠近栏杆。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=女娲滨海公园&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                        <span class="icon">📍</span> 导航
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第3天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-3">
+        <div class="day-header">
+            <span class="day-emoji">🧖‍♀️</span>
+            <span class="day-label">暴雨慢生活 · 养发头疗 · 早睡</span>
+            <span class="day-date">12月10日 · 周四</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">上午<br><span class="note">上班</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    我上班 · 妈妈在家收行李
+                    <span class="tag alt">🧳 轻整理</span>
+                </div>
+                <div class="place-desc">今天 12.10 深圳暴雨转小雨，气温 15–18℃。让妈妈把明天去珠海的过夜包先收好：身份证、薄外套、雨衣、常用药、充电宝。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">13:45<br><span class="note">车程≈15min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    出发去万象天地
+                    <span class="tag">🚕 离家很近</span>
+                </div>
+                <div class="place-desc">瑞祥居→万象天地约 3 公里，打车 10–15 分钟；地铁 12 号线到南头古城站换乘也能到。暴雨天还是打车，少走路。今天不赶景点，主打一个“妈妈舒服”。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳万象天地&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">14:15<br><span class="note">头疗1.5h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    周周沐丝 · 洗头头疗 · 按摩 SPA
+                    <span class="tag must">💆‍♀️ 头疗+肩颈一次搞定</span>
+                </div>
+                <div class="place-desc">大冲一路 18 号华润置地大厦 E 座 23D1（万象天地 B1 地下通道直达 E 座）；人均约 188–206 元，主打 60–90 分钟洗头头疗 + 肩颈按摩，刚好在你的预算里。<span class="highlight">这次只排这一场，把按摩和头疗一起做掉</span>，不再分两天。店里安静，洗头时很容易睡着；提前预约，并说明“妈妈，手法轻一点，要女技师”。想加足部按摩，现场加项目即可，不另占一天。<span class="dur">体验约 1.5 小时</span>。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=周周沐丝大冲万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">16:15<br><span class="note">逛1.5h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    万象天地 · 下午茶 + 躲雨逛街
+                    <span class="tag alt">☕ 室内街区</span>
+                </div>
+                <div class="place-desc">做完头疗不要马上冲进雨里，在商场里慢慢逛。推荐找家窗边咖啡坐一会儿：gaga（万象天地店）的鲜果茶 + 松饼，或 % Arabica 热拿铁；顺便看看衣服和家居店。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳万象天地&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">17:45<br><span class="note">晚餐</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    金牌陶陶居 · 万象天地店
+                    <span class="tag">🥟 广州老字号</span>
+                </div>
+                <div class="place-desc">万象天地 1 层 SL186 号铺（华为旗舰店右后方）；粤菜老字号，环境适合带妈妈慢慢吃。人均约 120–130 元；雨天饭点排队，17:30 左右先取号。<br><span class="highlight">点单建议：</span>两个人别点太多，一只烧鹅例牌 + 两份点心 + 一份青菜刚好。</div>
+                <div class="recommend"><strong>必点：</strong>酥皮水牛奶菠萝包 · 烧鹅 · 花胶姜蓉鸡 · 虾饺 · 流沙包</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=金牌陶陶居万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">19:15<br><span class="note">回家</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回家收拾 · 明天去珠海
+                    <span class="tag">🧳 打包</span>
+                </div>
+                <div class="place-desc">珠海过夜包：身份证、换洗衣物、薄外套、雨衣、充电宝、妈妈常用药、洗漱包。明早 08:25 出门，今晚 22:00 前睡。</div>
+            </div>
+        </div>
+
+        <div class="alt-section">
+            <div class="alt-title">🌿 如果 16:30 后雨真的停了</div>
+            <div class="timeline-item">
+                <div class="timeline-time">17:00<br><span class="note">40min</span></div>
+                <div class="timeline-content">
+                    <div class="place-name">
+                        深圳湾公园 · 人才公园
+                        <span class="tag alt">🌅 看海散步</span>
+                    </div>
+                    <div class="place-desc">万象天地打车 10 分钟；雨停才去，走 30–40 分钟，看深圳湾和城市天际线。地上湿滑，别走下海边台阶。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳人才公园&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                        <span class="icon">📍</span> 导航
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第4天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-4">
+        <div class="day-header">
+            <span class="day-emoji">🐋</span>
+            <span class="day-label">珠海长隆 · 生蚝鸡煲</span>
+            <span class="day-date">12月11日 · 周五</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">08:25<br><span class="note">车程≈35min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    去深圳北站
+                    <span class="tag">🚄 城际出发</span>
+                </div>
+                <div class="place-desc">瑞祥居→深圳北约 30–40 分钟；09:05 前到站，留足安检和找站台时间。今天珠海中雨转小雨，带雨衣。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">09:50<br><span class="note">车程1h53</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    G6336 深圳北 → 珠海
+                    <span class="tag must">🎫 现在就抢票</span>
+                </div>
+                <div class="place-desc">09:50 发车，11:43 到珠海站；二等座约 144.5 元。珠海航展周票紧，<span class="highlight">今天先买 12.11 和 12.12 往返票</span>；买不到 G6336 就选更早班次，别拖到出发当天。实际车次以 12306 为准。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海站&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">11:55<br><span class="note">寄存行李</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    桔子水晶 · 珠海站拱北口岸
+                    <span class="tag hotel">🏨 建议住1晚</span>
+                </div>
+                <div class="place-desc">拱北侨光路 37 号，近珠海站和拱北口岸，评分 4.8；去蚝城和金悦轩都顺路。<span class="highlight">建议订这家</span>，约 450 元起/晚，航展周会涨，越早越便宜。先寄存行李，14:00 后才能正式入住。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=桔子水晶珠海站拱北口岸酒店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">12:15<br><span class="note">午餐</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    颓记茶餐厅 · 夏湾店
+                    <span class="tag">🍍 港式快吃</span>
+                </div>
+                <div class="place-desc">拱北本地人常去的港式茶餐厅，离酒店和蚝城都近；人均 50–60 元。今天要赶长隆，吃得快一点，不要点太油。</div>
+                <div class="recommend"><strong>必点：</strong>咖喱鱼蛋 · 菠萝油 · 冻奶茶 · 一口叉烧包</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=颓记茶餐厅夏湾店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">13:05<br><span class="note">车程≈45min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    打车去珠海长隆
+                    <span class="tag">🚕 跨区</span>
+                </div>
+                <div class="place-desc">拱北→横琴长隆约 35–45 分钟，约 80–100 元；雨天 + 航展车流，按 1 小时预留。路上让妈妈眯一会儿。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海长隆海洋王国&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">14:00<br><span class="note">游玩5h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    珠海长隆海洋王国
+                    <span class="tag must">🐋 今日核心</span>
+                </div>
+                <div class="place-desc">12.11 营业 10:00–20:00；标准票 395 元（妈妈还没满 65 岁，按标准票买；满 65 岁才可买 280 元长者票），提前在官方小程序买，刷身份证入园。<br><span class="highlight">妈妈版路线：</span>鲸鲨馆（必看）→ 企鹅馆 → 白鲸馆 → 北极熊馆 → 海豚馆 → 选 2–3 场室内剧场；入园先看长隆 App 当日演出表。雨天放弃户外过山车，<span class="highlight">雨衣比伞实用</span>，园区雨衣约 60–80 元，建议自带。<span class="dur">游玩约 5 小时</span>。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海长隆海洋王国&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">19:15<br><span class="note">车程≈40min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    出园去拱北吃生蚝
+                    <span class="tag">🚕 提前叫车</span>
+                </div>
+                <div class="place-desc">长隆→拱北桂花南路约 35–45 分钟；出园前 20 分钟叫车，雨天园区门口很难打车。今天不追 20:00 烟花，留点体力给晚饭。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">20:00<br><span class="note">晚餐</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    珠海蚝城 · 横琴生蚝海鲜火锅
+                    <span class="tag must">🦪 你点名的</span>
+                </div>
+                <div class="place-desc">香洲区桂花南路 88 号（拱北店）；招牌生蚝鸡煲，现开横琴生蚝奶白肥美，人均 80–100 元，2 人套餐约 198 元。饭点排队，建议提前电话或在点评取号。<br><span class="highlight">吃法：</span>先喝鸡汤，再下生蚝，<span class="highlight">煮 1–2 分钟就捞</span>，久了会老；最后下炸腐竹和华丰面收尾。</div>
+                <div class="recommend"><strong>必点：</strong>生蚝鸡煲 · 现开横琴生蚝 · 走地鸡 · 手打虾滑 · 炸腐竹</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海蚝城横琴生蚝海鲜火锅桂花南路店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">21:30<br><span class="note">回酒店</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回酒店泡脚 · 早睡
+                    <span class="tag hotel">🏨 住拱北</span>
+                </div>
+                <div class="place-desc">打车 5–10 分钟或步行 15 分钟。今天走了不少路，回酒店泡个脚、把雨衣晾起来；明早 08:30 去喝早茶，行李今晚先收好。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第5天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-5">
+        <div class="day-header">
+            <span class="day-emoji">🥟</span>
+            <span class="day-label">珠海早茶 · 海边逛吃 · 回深圳</span>
+            <span class="day-date">12月12日 · 周六</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">08:15<br><span class="note">退房</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    退房 · 寄存行李
+                    <span class="tag hotel">🧳 轻装逛</span>
+                </div>
+                <div class="place-desc">早餐少吃一点，留给金悦轩。退房后把行李寄存在酒店，下午回来取；今天 12.12 是航展客流峰值，车站会提前拥堵，行程往前赶。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">08:30<br><span class="note">早茶1.5h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    金悦轩海鲜酒家 · 拱北店
+                    <span class="tag must">🥟 海景早茶天花板</span>
+                </div>
+                <div class="place-desc">情侣南路 265 号日华商业广场 B 区 1–3 层，靠海可看港珠澳大桥；周六 8:00 开市，9 点后排队，<span class="highlight">提前小程序取号/订位</span>。人均 120–200 元，另收 10% 服务费；点单别贪多，虾饺、流沙包、榴莲酥是灵魂。</div>
+                <div class="recommend"><strong>必点：</strong>虾饺 · 流沙包 · 榴莲酥 · 鲍汁凤爪 · 荔湾艇仔粥</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=金悦轩海鲜酒家拱北店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">10:15<br><span class="note">散步30min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    情侣路 · 珠海渔女 · 爱情邮局
+                    <span class="tag must">🌊 经典打卡</span>
+                </div>
+                <div class="place-desc">沿着情侣路慢慢走，看珠海渔女和爱情邮局；今天小雨，走 20–30 分钟就够，雨大就在车里看海景，别硬淋。拍照注意路滑。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海渔女&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">11:15<br><span class="note">游玩45min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    日月贝 · 野狸岛 · 海韵城
+                    <span class="tag must">🐚 地标合影</span>
+                </div>
+                <div class="place-desc">珠海大剧院“日月贝”，中国唯一建在海岛上的歌剧院；在海韵城 3 层露台拍最正。下雨就进海韵城逛店、喝咖啡，等雨小再出去拍照。<span class="dur">游玩约 45 分钟</span>。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海大剧院日月贝&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">12:15<br><span class="note">轻食</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    海韵城 · 轻食扫街
+                    <span class="tag">🍮 不排大队</span>
+                </div>
+                <div class="place-desc">早上早茶吃得多，中午别正襟危坐吃大餐。海韵城 A 区里挑三样：<span class="highlight">顺誉信顺德双皮奶</span>的双皮奶/姜撞奶、<span class="highlight">PAUL KEL 葡记</span>的现烤葡挞、<span class="highlight">蚝大仙</span>的生蚝小吃；人均 30–60 元，留着肚子下午上车。</div>
+                <div class="recommend"><strong>推荐：</strong>顺德双皮奶 · 姜撞奶 · 现烤葡挞 · 生蚝小吃</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海海韵城&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">13:00<br><span class="note">车程≈20min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    打车去北山大院
+                    <span class="tag">🚕 文艺古村</span>
+                </div>
+                <div class="place-desc">海韵城→北山大院约 20 分钟。吃完早茶和轻食，去老岭南村子里走一走：祠堂、老巷、咖啡店和小店，节奏很慢。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=北山大院&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">13:20<br><span class="note">游玩1h</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    北山大院 · 北山村
+                    <span class="tag must">🏘️ 老村慢逛</span>
+                </div>
+                <div class="place-desc">老祠堂 + 文艺小店 + 咖啡馆，节奏很慢，适合带妈妈慢慢逛。可以逛<span class="highlight">杨氏大宗祠、北山会馆、旧物仓</span>，找家咖啡馆坐一会儿；小雨不影响，雨大就在店里躲。妈妈若走累了，这一段可以砍掉，直接回酒店。<span class="dur">游玩约 1 小时</span>。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=北山大院&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">14:35<br><span class="note">取行李</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    回酒店取行李 → 珠海站
+                    <span class="tag">🚕 返程</span>
+                </div>
+                <div class="place-desc">北山大院→酒店约 20 分钟；取行李后去珠海站约 10 分钟。目标是 <span class="highlight">17:06 G6337</span>（19:01 到深圳北）；如果只买到 <span class="highlight">18:14 D942</span>，就在来魅力口岸城多逛 1 小时。航展+周六，务必 16:15 前到站。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=珠海站&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">15:15<br><span class="note">候车逛店</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    来魅力口岸城 · 手信
+                    <span class="tag alt">🛍️ 买点带回家</span>
+                </div>
+                <div class="place-desc">就在珠海站旁边，候车前逛 30–40 分钟：<span class="highlight">葡记手信</span>的杏仁饼、蛋卷、葡挞，买给妈妈路上吃；别买太重，高铁上不好拎。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=来魅力口岸城&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">17:06<br><span class="note">回深圳</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    G6337 珠海 → 深圳北
+                    <span class="tag must">🚄 早点回家</span>
+                </div>
+                <div class="place-desc">17:06 发车，19:01 到深圳北；如果 G6337 无票，D942 18:14→20:07 也来得及。车上让妈妈睡一会儿，回到深圳吃碗热汤面，早点休息。<span class="highlight">明天 04:55 要出门送机。</span></div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 第6天 -->
+    <!-- ============================================================ -->
+    <div class="card" id="day-6">
+        <div class="day-header">
+            <span class="day-emoji">✈️</span>
+            <span class="day-label">送机 · 妈妈回家</span>
+            <span class="day-date">12月13日 · 周日</span>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">04:40<br><span class="note">起床</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    起床 · 最后检查
+                    <span class="tag must">⏰ 早班机</span>
+                </div>
+                <div class="place-desc">昨晚已网上值机、收好行李；再检查身份证、手机、充电宝、妈妈常用药。<span class="highlight">04:55 车必须到楼下</span>，凌晨不好叫车，提前一晚预约。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">04:55<br><span class="note">车程≈30min</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    出发宝安机场
+                    <span class="tag">🚕 预约专车</span>
+                </div>
+                <div class="place-desc">瑞祥居→宝安机场约 25–35 分钟；05:25 前到 T3，07:00 航班留足 1 小时 35 分。送机人可以陪到安检口；妈妈若独自返程，提前申请“爱心服务/轮椅协助”。</div>
+                <a class="nav-btn" href="https://uri.amap.com/search?keyword=深圳宝安国际机场T3航站楼&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                    <span class="icon">📍</span> 导航
+                </a>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">05:35<br><span class="note">值机</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    值机 · 安检 · 登机
+                    <span class="tag">🛄 回家</span>
+                </div>
+                <div class="place-desc">到 T3 后先看航显确认登机口，托运行李、过安检；06:20 前到登机口。妈妈安检后可以买点早餐带上飞机。</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-time">07:00<br><span class="note">起飞</span></div>
+            <div class="timeline-content">
+                <div class="place-name">
+                    妈妈平安回家
+                    <span class="tag">❤️ 一路平安</span>
+                </div>
+                <div class="place-desc">飞机起飞后再回家补觉。这趟有雨、有海、有头疗，也有你最喜欢的米线；希望妈妈玩得舒服，下次来深圳再补上晴天版的海边。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 底部信息区 ==================== -->
+    <div class="footer-section">
+
+        <div class="card">
+            <h3>📌 预约清单 <span class="badge">重要 · 按优先级</span></h3>
+            <div class="reminder-box coral">
+                <strong>① 高铁票（最急）</strong>：12.11 <strong>G6336 09:50 深圳北→珠海</strong>；12.12 优先 <strong>G6337 17:06 珠海→深圳北</strong>，备选 D942 18:14。12.12 是珠海航展客流峰值，现在就上 12306 锁票，别等。
+            </div>
+            <div class="reminder-box coral">
+                <strong>② 长隆门票 + 酒店</strong>：12.11 长隆官方小程序购票，妈妈未满 65 岁，按标准票 395 元买；满 65 岁才可买 280 元长者票。同时订 12.11 珠海住宿，建议 <strong>桔子水晶珠海站拱北口岸</strong>（约 450 元起）或全季拱北口岸，航展周会涨价，尽快锁房。
+            </div>
+            <div class="reminder-box green">
+                <strong>③ 头疗（只排一次）</strong>：12.10 14:15 周周沐丝·大冲万象天地店，洗头头疗 + 肩颈按摩约 90 分钟，人均约 188–206 元，需提前预约。一次把按摩和头疗都做了，12.9 晚餐后直接回家休息。预约时说明“妈妈，手法轻一点，要女技师”。
+            </div>
+            <div class="reminder-box green">
+                <strong>④ 餐厅订位</strong>：12.11 蚝城桂花南路店（20:00，提前取号）；12.12 金悦轩拱北店（08:30，小程序取号）；12.9 润园四季海岸城店（17:45，现场取号）；12.10 金牌陶陶居（17:45，现场取号）。
+            </div>
+            <div class="reminder-box">
+                <strong>⑤ 免费景点</strong>：南头古城、蛇口老街、海上世界、情侣路/日月贝、珠海渔女都不收门票；把预算留给长隆、头疗和吃。
+            </div>
+            <div class="reminder-box">
+                <strong>⑥ 送机车</strong>：12.13 04:55 出发去宝安机场，提前一晚预约专车；同时网上值机，减少早高峰排队。
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🎒 行前准备</h3>
+            <ul>
+                <li><span class="emoji">🆔</span> <strong>证件</strong> · 身份证（高铁、飞机、长隆入园、酒店入住都要用）</li>
+                <li><span class="emoji">🌧️</span> <strong>雨具</strong> · 折叠伞 + 长隆雨衣；12.10 深圳暴雨，鞋要防滑、最好防水</li>
+                <li><span class="emoji">🧥</span> <strong>穿衣</strong> · 12.8 短袖加薄外套；12.9–12.11 降温到 15–20℃，带薄羽绒/风衣</li>
+                <li><span class="emoji">👟</span> <strong>鞋子</strong> · 南头古城石板路、长隆园区都费脚，穿软底防滑运动鞋</li>
+                <li><span class="emoji">💊</span> <strong>药品</strong> · 妈妈常用药、晕车药、创可贴、肠胃药；按摩/头疗前说明腰颈情况</li>
+                <li><span class="emoji">🔋</span> <strong>其他</strong> · 充电宝、纸巾、保温杯；高铁上给妈妈备点小零食</li>
+                <li><span class="emoji">📲</span> <strong>预约</strong> · 长隆小程序、12306、周周沐丝、蚝城/金悦轩，逐项确认</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🍜 深珠必吃 <span class="badge">换一批</span></h3>
+            <!-- 静态兜底8条：微信预览不跑JS也有内容 -->
+            <div id="foodContainer" class="food-list">
+                <div class="food-item-detail">
+                    <span class="food-name">傣味舂米线</span>
+                    <span class="food-desc">南头古城·岩玉和舂舂；清汤给妈妈、酸辣舂米线自己吃，配舂鸡脚</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">原味椰子鸡</span>
+                    <span class="food-desc">海岸城·润园四季；清甜不辣，先喝汤再下竹笙马蹄</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">生蚝鸡煲</span>
+                    <span class="food-desc">拱北·珠海蚝城；横琴生蚝 + 走地鸡，生蚝煮1–2分钟就捞</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">海景早茶</span>
+                    <span class="food-desc">拱北·金悦轩；虾饺、流沙包、榴莲酥，配港珠澳大桥海景</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">顺德双皮奶</span>
+                    <span class="food-desc">海韵城·顺誉信；奶香厚、口感滑，饭后甜品刚刚好</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">澳门葡挞</span>
+                    <span class="food-desc">海韵城·PAUL KEL 葡记；现烤酥皮，上车前带两只</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">粤式烧鹅</span>
+                    <span class="food-desc">万象天地·金牌陶陶居；皮脆肉嫩，配酸甜梅子酱</span>
+                </div>
+                <div class="food-item-detail">
+                    <span class="food-name">港式菠萝油</span>
+                    <span class="food-desc">拱北·颓记茶餐厅；冰火菠萝油 + 冻奶茶，赶路前的快乐</span>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:10px;">
+                <button class="refresh-btn" id="refreshFoodBtn">🔄 换一批</button>
+            </div>
+            <div style="margin-top:10px;font-size:12px;color:var(--muted);border-top:1px solid var(--card-line);padding-top:8px;">
+                🛍️ 伴手礼：珠海葡记手信（杏仁饼/蛋卷/葡挞）· 横琴蚝油 · 深圳南头古城文创；轻装带回，别买太重。
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🏬 连锁备选 <span class="badge">深圳 / 一线城市</span></h3>
+            <div class="chain-list">
+                <div class="chain-item">
+                    <div class="chain-name">小炳胜 / 炳胜品味 <span class="chain-tag">粤菜</span></div>
+                    <div class="chain-desc">广州炳胜旗下，主要开在广深；比普通连锁更稳。<strong>12.9 海岸城</strong>可换小炳胜（B1），想吃正式一点去炳胜品味（深圳湾万象城 L4 / 卓悦中心 L2）。推荐秘制黑叉烧、豉油鹅肠、招牌菠萝包；人均约 120–180 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=小炳胜海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 小炳胜</a>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=炳胜品味深圳湾万象城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 炳胜品味</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">客语 <span class="chain-tag">客家菜</span></div>
+                    <div class="chain-desc">客家菜连锁，口味温和、长辈友好；海岸城西区 5F 和万象天地 D 座 3F 都有，<strong>12.9 / 12.10</strong> 都能就近换。推荐客家酿豆腐、古法手撕盐焗鸡、土猪汤；人均约 90–120 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=客语海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 海岸城店</a>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=客语山河之鲜万象天地臻品店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 万象天地店</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">蔡澜点心 · 粤菜 <span class="chain-tag">港式点心</span></div>
+                    <div class="chain-desc">深圳起家，主要开在北上广深杭；<strong>12.10 万象天地 LG</strong> 适合轻午餐/下午茶，海岸城 1F 也有。推荐酥皮山楂叉烧包、鲜虾红米肠、豉汁凤爪；人均约 100–130 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=蔡澜点心万象天地店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 万象天地店</a>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=蔡澜点心海岸城店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 海岸城店</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">凤凰楼酒家 · 粤宴点心 <span class="chain-tag">深圳老字号</span></div>
+                    <div class="chain-desc">开了 30 多年的深圳本地粤菜/早茶，只有深圳有；专程喝早茶值得，离南山约 30 分钟车程。推荐虾饺、榴莲酥、流沙包、凤爪；人均约 90–120 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=凤凰楼酒家华强北店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 华强北店</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">陈鹏鹏卤鹅饭店 <span class="chain-tag">潮汕卤鹅</span></div>
+                    <div class="chain-desc">深圳本土热门连锁，想吃简单点、有肉有饭时选；不用专程绕路，路过再吃。推荐鹅肉、鹅肝、鹅掌、卤鹅饭；人均约 80–100 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=陈鹏鹏卤鹅饭店&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 就近门店</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">潮汕大目牛肉火锅 <span class="chain-tag">牛肉火锅</span></div>
+                    <div class="chain-desc">深圳本土鲜切牛肉火锅，比八合里更“本地”；妈妈喜欢牛肉的话，可以替代 12.9 的椰子鸡。推荐吊龙、匙柄、牛丸；人均约 100–130 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=潮汕大目牛肉火锅&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 就近门店</a>
+                </div>
+                <div class="chain-item">
+                    <div class="chain-name">翠华餐厅 <span class="chain-tag">港式茶餐厅</span></div>
+                    <div class="chain-desc">香港连锁，珠海站来魅力口岸城就有；<strong>12.11 到珠海午餐</strong>或 12.12 候车时备用。推荐神之叉烧饭、海南鸡饭、菠萝油；人均约 70–90 元。</div>
+                    <a class="nav-btn" href="https://uri.amap.com/search?keyword=翠华餐厅来魅力口岸城&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank"><span class="icon">📍</span> 珠海站店</a>
+                </div>
+            </div>
+            <div style="margin-top:10px;font-size:12px;color:var(--muted);border-top:1px solid var(--card-line);padding-top:8px;">
+                不替换原计划，想换口味时按当天片区就近选；营业时间和人均以门店最新为准。
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <a href="https://uri.amap.com/search?keyword=桔子水晶珠海站拱北口岸酒店&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">🏨</span> 珠海酒店
+            </a>
+            <a href="https://uri.amap.com/search?keyword=深圳北站&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">🚄</span> 深圳北
+            </a>
+            <a href="https://uri.amap.com/search?keyword=珠海站&amp;city=珠海&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">🚉</span> 珠海站
+            </a>
+            <a href="https://uri.amap.com/search?keyword=深圳宝安国际机场T3航站楼&amp;city=深圳&amp;src=shenzhen&amp;coordinate=gaode&amp;callnative=1" target="_blank">
+                <span class="icon">✈️</span> 宝安机场
+            </a>
+        </div>
+
+        <div class="footer-note">
+            🏙️ 点击任意「导航」按钮，自动唤起高德地图 App 从当前位置规划路线 · 愿妈妈这趟来得舒服、吃得开心 ❤️
+        </div>
+    </div>
+
+</div>
+
+<button id="backTopBtn" class="back-top" aria-label="返回顶部">↑</button>
+
+<script>
+    // ===== 美食数据（≥静态兜底条数，供“换一批”洗牌） =====
+    const FOOD_DATA = [
+        { name: '傣味舂米线', desc: '南头古城·岩玉和舂舂；清汤给妈妈、酸辣舂米线自己吃，配舂鸡脚' },
+        { name: '原味椰子鸡', desc: '海岸城·润园四季；清甜不辣，先喝汤再下竹笙马蹄' },
+        { name: '生蚝鸡煲', desc: '拱北·珠海蚝城；横琴生蚝 + 走地鸡，生蚝煮1–2分钟就捞' },
+        { name: '海景早茶', desc: '拱北·金悦轩；虾饺、流沙包、榴莲酥，配港珠澳大桥海景' },
+        { name: '顺德双皮奶', desc: '海韵城·顺誉信；奶香厚、口感滑，饭后甜品刚刚好' },
+        { name: '澳门葡挞', desc: '海韵城·PAUL KEL 葡记；现烤酥皮，上车前带两只' },
+        { name: '粤式烧鹅', desc: '万象天地·金牌陶陶居；皮脆肉嫩，配酸甜梅子酱' },
+        { name: '港式菠萝油', desc: '拱北·颓记茶餐厅；冰火菠萝油 + 冻奶茶，赶路前的快乐' },
+        { name: '花胶姜蓉鸡', desc: '万象天地·金牌陶陶居；暖胃胶质，妈妈会喜欢' },
+        { name: '腊味煲仔饭', desc: '润园四季；锅巴香脆，椰子鸡的黄金搭档' },
+        { name: '咖喱鱼蛋', desc: '拱北·颓记茶餐厅；港式街头味，热辣弹牙' },
+        { name: '流沙包', desc: '金悦轩；咸蛋黄流心，趁热吃小心烫' }
+    ];
+    const DISPLAY_COUNT = 8;
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function renderFoods() {
+        const container = document.getElementById('foodContainer');
+        const selected = shuffleArray([...FOOD_DATA]).slice(0, Math.min(DISPLAY_COUNT, FOOD_DATA.length));
+        container.innerHTML = selected.map(item => `
+            <div class="food-item-detail">
+                <span class="food-name">${item.name}</span>
+                <span class="food-desc">${item.desc}</span>
+            </div>
+        `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        renderFoods();
+        document.getElementById('refreshFoodBtn').addEventListener('click', renderFoods);
+        const backTopBtn = document.getElementById('backTopBtn');
+        window.addEventListener('scroll', function() {
+            backTopBtn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+        }, { passive: true });
+        backTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
